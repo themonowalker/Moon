@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Phase Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Moon Phase Calendar</h1>
+    </div>
+    
+    <div class="container today-container">
+        <div class="phase-card single-card" id="today-card">
+            <h2>Today's Phase</h2>
+            <p class="date-text" id="today-date"></p>
+            
+            <div class="moon-container">
+                <div class="moon" id="day-0-moon">
+                    <div class="shadow" id="day-0-shadow"></div>
+                </div>
+            </div>
+            
+            <p class="phase-name" id="day-0-phase-name">Loading...</p>
+        </div>
+    </div>
+    
+    <div class="button-container">
+        <button id="toggle-button" onclick="toggleForecast()">Show 7-Day Forecast</button>
+    </div>
+
+    <div class="container seven-day-container hidden" id="moon-phase-container">
+        </div>
+
+    <hr>
+    
+    <div class="date-checker-section">
+        <h2>Check Moon Phase for Any Date</h2>
+        
+        <label for="date-input">Select a Date:</label>
+        <input type="date" id="date-input" onchange="checkCustomDatePhase()">
+        
+        <div class="container custom-result-container">
+            <div class="phase-card single-card hidden" id="custom-date-card">
+                <h2 id="custom-card-day-name">Selected Date</h2>
+                <p class="date-text" id="custom-date-text"></p>
+                
+                <div class="moon-container">
+                    <div class="moon" id="custom-moon">
+                        <div class="shadow" id="custom-shadow"></div>
+                    </div>
+                </div>
+                
+                <p class="phase-name" id="custom-phase-name">Select a date above.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/suncalc"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
